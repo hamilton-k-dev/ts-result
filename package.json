@@ -1,0 +1,32 @@
+{
+  "name": "@hamilton/ts-result",
+  "version": "0.1.0",
+  "description": "Rust-style Result types for TypeScript. Plain data, tree-shakable, exhaustive match.",
+  "keywords": ["result", "either", "error-handling", "typescript", "functional"],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "size": "npm run build && node scripts/size.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25",
+    "tsup": "^8",
+    "typescript": "^5"
+  }
+}
